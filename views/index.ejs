@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Upload Image | ImageVault</title>
+    <link rel="stylesheet" href="/public/css/styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="gradient-bg">
+    <div class="hero">
+      <div class="upload-card glass">
+        <h1>📸 Upload Your Image</h1>
+        <p class="subtitle">Easily upload and manage your images with style.</p>
+
+        <!-- EJS Form Upload -->
+        <form
+          action="/uploads"
+          method="post"
+          enctype="multipart/form-data"
+          class="upload-form"
+        >
+          <label class="file-label">
+            <input type="file" name="image" accept="image/*" required />
+            <span>Choose Image (max 5MB)</span>
+          </label>
+          <button type="submit" class="btn-primary">Upload</button>
+        </form>
+
+        <div class="divider"></div>
+
+        <!-- API Upload Section -->
+        <div class="api-section">
+          <h2>🌐 Upload via API</h2>
+          <p class="subtitle">
+            Try uploading directly via JavaScript Fetch API.
+          </p>
+
+          <div class="api-upload">
+            <label class="file-label">
+              <input type="file" id="apiFile" accept="image/*" />
+              <span>Select Image for API</span>
+            </label>
+            <button id="apiUploadBtn" class="btn-primary">
+              Upload via API
+            </button>
+          </div>
+
+          <p id="apiResult" class="upload-result"></p>
+        </div>
+
+        <div class="nav-link">
+          <a href="/gallery">🖼️ View Gallery</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('apiUploadBtn').addEventListener('click', async () => {
+        const fileInput = document.getElementById('apiFile');
+        if (!fileInput.files.length) {
+          alert('Please choose an image.');
+          return;
+        }
+
+        const fd = new FormData();
+        fd.append('image', fileInput.files[0]);
+
+        try {
+          const res = await fetch('/api/uploads', { method: 'POST', body: fd });
+          const json = await res.json();
+          if (!res.ok) throw new Error(json.message || 'Upload failed');
+          document.getElementById('apiResult').innerHTML =
+            `✅ Uploaded: <a href="${json.image.url}" target="_blank">${json.image.originalName}</a>`;
+        } catch (err) {
+          document.getElementById('apiResult').innerText = '❌ ' + err.message;
+        }
+      });
+    </script>
+  </body>
+</html>
