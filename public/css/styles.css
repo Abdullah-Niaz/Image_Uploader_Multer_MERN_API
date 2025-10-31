@@ -1,0 +1,298 @@
+/* Import Poppins font */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+}
+
+/* Stunning gradient background */
+.gradient-bg {
+  background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+  background-size: 300% 300%;
+  animation: gradientMove 10s ease infinite;
+}
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Glassmorphism Card */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 2.5rem;
+  text-align: center;
+  width: 90%;
+  max-width: 450px;
+  transition: all 0.3s ease;
+}
+.glass:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+}
+
+/* Headings & text */
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+.subtitle {
+  color: #bbb;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+h2 {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+}
+
+/* Buttons */
+.btn-primary {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  border: none;
+  color: white;
+  padding: 0.8rem 1.6rem;
+  font-size: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 15px #00c6ff;
+}
+
+/* File Input */
+.file-label {
+  display: block;
+  border: 2px dashed rgba(255, 255, 255, 0.3);
+  padding: 1rem;
+  border-radius: 12px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+.file-label:hover {
+  border-color: #00c6ff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.file-label input {
+  display: none;
+}
+.file-label span {
+  color: #ddd;
+}
+
+/* Divider */
+.divider {
+  height: 1px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  margin: 2rem 0;
+}
+
+/* Upload result text */
+.upload-result {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  color: #9efeff;
+}
+.upload-result a {
+  color: #00c6ff;
+  text-decoration: none;
+}
+.upload-result a:hover {
+  text-decoration: underline;
+}
+
+/* Navigation link */
+.nav-link {
+  margin-top: 2rem;
+}
+.nav-link a {
+  color: #00c6ff;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+.nav-link a:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #00c6ff;
+}
+
+/* ---------- GENERAL PAGE STYLE ---------- */
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: #fff;
+}
+
+.gradient-bg {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.hero {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- GALLERY SECTION ---------- */
+.gallery-container {
+  text-align: center;
+  width: 95%;
+  max-width: 1300px;
+}
+
+.gallery-container h1 {
+  font-size: 2.3rem;
+  margin-bottom: 0.5rem;
+}
+
+.gallery-container .subtitle {
+  color: #ccc;
+  margin-bottom: 2.5rem;
+}
+
+/* ✅ 4-column responsive grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+/* Responsive behavior */
+@media (max-width: 1100px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .gallery-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Image cards */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 25px rgba(0, 0, 0, 0.4);
+  transition: all 0.4s ease;
+  cursor: pointer;
+}
+
+.gallery-item:hover {
+  transform: translateY(-6px) scale(1.04);
+  box-shadow: 0 8px 30px rgba(0, 198, 255, 0.25);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-radius: 15px;
+  transition: 0.3s ease;
+}
+
+.gallery-item:hover img {
+  filter: brightness(0.65);
+}
+
+/* Overlay */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 198, 255, 0.3));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  opacity: 0;
+  transition: 0.3s ease;
+}
+
+.gallery-item:hover .overlay {
+  opacity: 1;
+}
+
+.overlay p {
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+.view-btn {
+  background: linear-gradient(90deg, #00c6ff, #0072ff);
+  color: #fff;
+  padding: 0.4rem 1rem;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.3s ease;
+}
+
+.view-btn:hover {
+  background: linear-gradient(90deg, #0072ff, #00c6ff);
+  box-shadow: 0 0 10px #00c6ff;
+}
+
+/* Empty state */
+.no-images {
+  color: #ccc;
+  margin-top: 2rem;
+  font-style: italic;
+}
+
+/* Navigation link */
+.nav-link {
+  margin-top: 2.5rem;
+}
+
+.nav-link a {
+  color: #00c6ff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.nav-link a:hover {
+  color: #00e0ff;
+  text-shadow: 0 0 8px #00e0ff;
+}
