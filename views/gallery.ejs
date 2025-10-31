@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gallery | ImageVault</title>
+    <link rel="stylesheet" href="/public/css/styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="gradient-bg">
+    <div class="hero">
+      <div class="gallery-container glass">
+        <h1>🖼️ Image Gallery</h1>
+        <p class="subtitle">Browse all your uploaded images below.</p>
+
+        <div class="gallery-grid">
+          <% if (images && images.length > 0) { %> <% images.forEach(image => {
+          %>
+          <div class="gallery-item">
+            <img src="<%= image.url %>" alt="<%= image.originalName %>" />
+            <div class="overlay">
+              <p><%= image.originalName %></p>
+              <a href="<%= image.url %>" target="_blank" class="view-btn"
+                >View</a
+              >
+            </div>
+          </div>
+          <% }) %> <% } else { %>
+          <p class="no-images">No images uploaded yet.</p>
+          <% } %>
+        </div>
+
+        <div class="nav-link">
+          <a href="/">⬅️ Back to Upload</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
